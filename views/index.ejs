@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>quora post</h1>
+    <% for(let post of posts){ %>
+        <div class="post">
+           <h2 class="username">@<%= post.username %></h2>
+           <p class="content"><%= post.content %></p>
+           <br>
+              <a href="/posts/<%= post.id %>">see in details</a>
+              <hr>
+              <a href="/posts/<%= post.id %>/edit">edit</a>
+              <form method="POST" action="/posts/<%= post.id %>?_method=DELETE">
+                <br>
+                  <button>delete post</button>
+                </form>
+        </div>
+     
+    <% } %>
+
+    <br>
+    <br>
+
+    <a href="/posts/new">create new post</a>
+
+
+</body>
+</html>
